@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acceso | Control Financiero de Asociación</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <span class="kicker">Sistema Integrador ISC</span>
+      <h1>Control Financiero y Cuotas</h1>
+      <p>Portal Administrativo y Estado de Cuenta de Socios</p>
+    </div>
+
+    <form id="loginForm" class="login-body space-y-4">
+      <div id="alertBox" class="hidden alert alert-error"></div>
+
+      <div>
+        <label for="correo" class="form-label">Correo electrónico</label>
+        <input
+          type="email"
+          id="correo"
+          required
+          placeholder="usuario@asociacion.org"
+          class="form-control"
+        />
+      </div>
+
+      <div>
+        <label for="password" class="form-label">Contraseña</label>
+        <input
+          type="password"
+          id="password"
+          required
+          placeholder="••••••••"
+          class="form-control"
+        />
+      </div>
+
+      <button type="submit" id="btnSubmit" class="btn btn-primary btn-full">
+        Iniciar Sesión
+      </button>
+
+      <!-- Accesos rápidos para pruebas de evaluación -->
+      <div class="seed-box">
+        <p class="seed-title">Cuentas de Prueba (Seeders)</p>
+        <div class="seed-grid">
+          <button type="button" onclick="autocompletar('admin@asociacion.org', 'Admin123*')" class="seed-btn seed-btn--admin">
+            <strong>Administrador</strong>
+            <span>admin@asociacion.org</span>
+          </button>
+          <button type="button" onclick="autocompletar('carlos.mendoza@asociacion.org', 'Socio123*')" class="seed-btn seed-btn--socio">
+            <strong>Socio (SOC-001)</strong>
+            <span>Carlos Mendoza</span>
+          </button>
+          <button type="button" onclick="autocompletar('ana.beltran@asociacion.org', 'Socio123*')" class="seed-btn">
+            <strong>Socia (SOC-002)</strong>
+            <span>Ana Sofía Beltrán</span>
+          </button>
+          <button type="button" onclick="autocompletar('luis.castro@asociacion.org', 'Socio123*')" class="seed-btn">
+            <strong>Socio (SOC-003)</strong>
+            <span>Luis Fernando Castro</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Estado de Cuenta | Portal del Socio</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner topbar-inner--md">
+      <div>
+        <span class="topbar-tag topbar-tag--socio">Portal del Miembro (Solo Lectura)</span>
+        <h1 id="headerNombre" class="topbar-title">Cargando perfil...</h1>
+        <p id="headerMeta" class="topbar-sub"></p>
+      </div>
+      <button onclick="cerrarSesion()" class="btn btn-logout btn-sm">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <main class="container-md space-y-6">
+    <!-- Tarjetas Resumen -->
+    <section class="grid-4">
+      <div class="kpi-card">
+        <p class="kpi-label">Saldo Pendiente por Liquidar</p>
+        <p id="kpiPendiente" class="kpi-value text-danger">$0.00</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Total Abonado Histórico</p>
+        <p id="kpiAbonado" class="kpi-value text-success">$0.00</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Cuota Mensual Base</p>
+        <p id="kpiCuotaBase" class="kpi-value">$0.00</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Cargos con Adeudo</p>
+        <p id="kpiCargosActivos" class="kpi-value text-warning">0</p>
+      </div>
+    </section>
+
+    <!-- Estado de Cuenta -->
+    <section class="card">
+      <div class="card-header flex-between">
+        <div>
+          <h2 class="card-title">Estado de Cuenta y Desglose de Parcialidades</h2>
+          <p class="card-subtitle">Consulta tus cuotas mensuales ordinarias, cargos extraordinarios y abonos aplicados.</p>
+        </div>
+        <div>
+          <select id="filtroEstatusSocio" class="form-control">
+            <option value="">Todos los estatus</option>
+            <option value="PENDIENTE">Pendientes</option>
+            <option value="PARCIAL">Parciales</option>
+            <option value="LIQUIDADO">Liquidados</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Concepto</th>
+              <th>Emisión / Venc.</th>
+              <th class="text-right">Monto Total</th>
+              <th class="text-right">Abonado</th>
+              <th class="text-right">Saldo Pendiente</th>
+              <th class="text-center">Estatus</th>
+              <th>Parcialidades</th>
+            </tr>
+          </thead>
+          <tbody id="tablaCargosSocio">
+            <tr><td colspan="8" class="empty-state">Cargando estado de cuenta...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Historial de Recibos -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Mis Recibos de Pago Registrados</h2>
+        <p class="card-subtitle">Registro histórico inmutable de exhibiciones y abonos realizados.</p>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Folio Recibo</th>
+              <th>Fecha y Hora</th>
+              <th>Método</th>
+              <th>Referencia</th>
+              <th>Aplicación a Cargos</th>
+              <th class="text-right">Total Pagado</th>
+            </tr>
+          </thead>
+          <tbody id="tablaPagosSocio">
+            <tr><td colspan="6" class="empty-state">Cargando recibos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Demostración Anti-IDOR -->
+    <section class="security-box">
+      <div class="flex-between">
+        <div>
+          <h3 class="text-sm font-bold">Auditoría de Seguridad (Aislamiento Anti-IDOR y RBAC)</h3>
+          <p class="text-xs text-muted">Verifica que el servidor bloquea cualquier consulta cruzada hacia otro socio o intento de escritura.</p>
+        </div>
+        <button id="btnProbarIdor" class="btn btn-dark btn-sm">
+          Simular consulta a otro miembro (IDOR)
+        </button>
+      </div>
+      <pre id="resultadoIdor" class="hidden code-console"></pre>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/socio.js"></script>
+</body>
+</html>
