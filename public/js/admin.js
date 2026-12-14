@@ -406,6 +406,9 @@ async function ejecutarCorteCaja() {
     document.getElementById('corteEgresos').textContent = formatMoney(data.resumen.total_egresos_periodo);
     document.getElementById('corteFlujoNeto').textContent = formatMoney(data.resumen.flujo_neto_periodo);
     document.getElementById('corteSaldoFinal').textContent = formatMoney(data.resumen.saldo_final_caja);
+    document.getElementById('corteTotalDeudores').textContent = formatMoney(
+      data.resumen.total_adeudo_periodo || 0
+    );
 
     document.getElementById('tablaCorteIngresos').innerHTML =
       data.ingresos.length === 0
@@ -442,6 +445,29 @@ async function ejecutarCorteCaja() {
         `
             )
             .join('');
+
+    const deudores = data.deudores || [];
+    document.getElementById('tablaCorteDeudores').innerHTML =
+      deudores.length === 0
+        ? '<tr><td colspan="7" class="empty-state">No hay socios con adeudos pendientes emitidos en este periodo.</td></tr>'
+        : deudores
+            .map(
+              (d) => `
+          <tr>
+            <td class="font-semibold">${d.numero_socio} - ${d.miembro}</td>
+            <td>${d.concepto}</td>
+            <td>
+              Emitido: ${formatDate(d.fecha_emision)}<br/>
+              Vence: ${formatDate(d.fecha_vencimiento)}
+            </td>
+            <td class="text-right">${formatMoney(d.monto_total)}</td>
+            <td class="text-right text-success">${formatMoney(d.monto_pagado)}</td>
+            <td class="text-right font-bold text-warning">${formatMoney(d.saldo_pendiente)}</td>
+            <td class="text-center">${badgeEstatus(d.estatus)}</td>
+          </tr>
+        `
+            )
+            .join('');
   } catch (err) {
     mostrarToast(err.message, 'error');
   }
@@ -454,7 +480,7 @@ document.getElementById('formCorteCaja').addEventListener('submit', (e) => {
 
 document.getElementById('btnExportarCSV').addEventListener('click', () => {
   if (!ultimoCorteData) return;
-  const { rango, resumen, ingresos, egresos } = ultimoCorteData;
+  const { rango, resumen, ingresos, egresos, deudores = [] } = ultimoCorteData;
 
   const filas = [
     ['REPORTE DE CORTE DE CAJA - ASOCIACION'],
@@ -466,6 +492,7 @@ document.getElementById('btnExportarCSV').addEventListener('click', () => {
     ['(-) Total Egresos del Periodo', resumen.total_egresos_periodo],
     ['Flujo Neto del Periodo', resumen.flujo_neto_periodo],
     ['Saldo Final en Caja', resumen.saldo_final_caja],
+    ['Total Cartera Pendiente del Periodo (Informativo)', resumen.total_adeudo_periodo || 0],
     [],
     ['DETALLE DE INGRESOS'],
     ['Folio', 'Fecha', 'Socio', 'Conceptos', 'Metodo', 'Referencia', 'Monto'],
@@ -488,6 +515,18 @@ document.getElementById('btnExportarCSV').addEventListener('click', () => {
       `"${e.concepto}"`,
       e.comprobante_ref || '',
       e.monto,
+    ]),
+    [],
+    ['DEUDORES Y CARGOS PENDIENTES DEL PERIODO (INFORMATIVO)'],
+    ['Socio', 'Concepto', 'Fecha Emision', 'Estatus', 'Total Cargo', 'Abonado', 'Saldo Pendiente'],
+    ...deudores.map((d) => [
+      `${d.numero_socio} ${d.miembro}`,
+      `"${d.concepto}"`,
+      d.fecha_emision,
+      d.estatus,
+      d.monto_total,
+      d.monto_pagado,
+      d.saldo_pendiente,
     ]),
   ];
 

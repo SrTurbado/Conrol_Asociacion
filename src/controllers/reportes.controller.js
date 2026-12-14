@@ -20,7 +20,7 @@ async function obtenerResumenGlobal(req, res) {
   }
 }
 
-// Corte de Caja por Rango de Fechas [Fecha X, Fecha Y]
+// Corte de Caja por Rango de Fechas [Fecha X, Fecha Y] + Deudores del periodo
 async function generarCorteCaja(req, res) {
   const { fecha_inicio, fecha_fin } = req.query;
 
@@ -90,7 +90,35 @@ async function generarCorteCaja(req, res) {
       0
     );
 
-    // 4. Flujo Neto del Periodo y Saldo Final al Corte
+    // 4. Deudores del Periodo (Cargos emitidos en el rango con saldo insoluto)
+    const deudoresRes = await pool.query(
+      `SELECT
+        c.id_cargo,
+        c.fecha_emision,
+        c.fecha_vencimiento,
+        u.numero_socio,
+        u.nombre_completo AS miembro,
+        u.correo,
+        c.tipo_cargo,
+        c.concepto,
+        c.monto_total,
+        c.monto_pagado,
+        c.saldo_pendiente,
+        c.estatus
+      FROM cargos c
+      INNER JOIN usuarios u ON c.id_usuario = u.id_usuario
+      WHERE c.fecha_emision BETWEEN $1::date AND $2::date
+        AND c.estatus IN ('PENDIENTE', 'PARCIAL')
+      ORDER BY u.numero_socio ASC, c.fecha_emision ASC`,
+      [fecha_inicio, fecha_fin]
+    );
+
+    const totalAdeudoPeriodo = deudoresRes.rows.reduce(
+      (acc, row) => Number((acc + Number(row.saldo_pendiente)).toFixed(2)),
+      0
+    );
+
+    // 5. Flujo Neto del Periodo y Saldo Final al Corte
     const flujoNetoPeriodo = Number((totalIngresosPeriodo - totalEgresosPeriodo).toFixed(2));
     const saldoFinalCaja = Number((saldoInicial + flujoNetoPeriodo).toFixed(2));
 
@@ -102,9 +130,11 @@ async function generarCorteCaja(req, res) {
         total_egresos_periodo: totalEgresosPeriodo,
         flujo_neto_periodo: flujoNetoPeriodo,
         saldo_final_caja: saldoFinalCaja,
+        total_adeudo_periodo: totalAdeudoPeriodo,
       },
       ingresos: ingresosRes.rows,
       egresos: egresosRes.rows,
+      deudores: deudoresRes.rows,
     });
   } catch (error) {
     console.error('Error al generar corte de caja:', error);

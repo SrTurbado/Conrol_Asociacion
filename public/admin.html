@@ -383,12 +383,34 @@
             </table>
           </div>
         </div>
+
+        <div>
+          <div class="flex-between mb-1">
+            <h3 class="form-label" style="margin-bottom: 0;">Deudores y Cargos Pendientes Emitidos en el Periodo (Informativo)</h3>
+            <span class="text-xs font-bold text-warning">
+              Total por Cobrar en el Periodo: <span id="corteTotalDeudores">$0.00</span>
+            </span>
+          </div>
+          <div class="table-wrapper table-box">
+            <table class="data-table data-table--compact">
+              <thead>
+                <tr>
+                  <th>Socio</th>
+                  <th>Concepto</th>
+                  <th>Emisión / Venc.</th>
+                  <th class="text-right">Total Cargo</th>
+                  <th class="text-right">Abonado</th>
+                  <th class="text-right">Saldo Pendiente</th>
+                  <th class="text-center">Estatus</th>
+                </tr>
+              </thead>
+              <tbody id="tablaCorteDeudores"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- PESTAÑA 5: CATÁLOGO DE MIEMBROS Y ADMINISTRADORES                     -->
-    <!-- ===================================================================== -->
     <!-- ===================================================================== -->
     <!-- PESTAÑA 5: CATÁLOGO DE MIEMBROS (SOCIOS)                              -->
     <!-- ===================================================================== -->
