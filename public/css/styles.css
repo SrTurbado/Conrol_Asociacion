@@ -1,6 +1,6 @@
-/* ==========================================================================
+/* 
    SISTEMA DE DISEÑO NATIVO - CONTROL FINANCIERO Y CUOTAS DE ASOCIACIÓN
-   ========================================================================== */
+   */
 
 :root {
   --primary: #3730a3;
@@ -59,9 +59,9 @@ body {
   display: none !important;
 }
 
-/* ==========================================================================
+/* 
    UTILIDADES DE TEXTO Y ESPACIADO
-   ========================================================================== */
+   */
 .text-right { text-align: right; }
 .text-center { text-align: center; }
 .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
@@ -87,9 +87,9 @@ body {
 .space-y-4 > * + * { margin-top: 1rem; }
 .space-y-6 > * + * { margin-top: 1.5rem; }
 
-/* ==========================================================================
+/* 
    CONTENEDORES Y LAYOUTS
-   ========================================================================== */
+   */
 .container {
   max-width: 1240px;
   margin: 0 auto;
@@ -159,9 +159,9 @@ body {
 .col-span-2 { grid-column: span 2; }
 .col-span-4 { grid-column: span 4; }
 
-/* ==========================================================================
+/* 
    ENCABEZADO SUPERIOR
-   ========================================================================== */
+   */
 .topbar {
   background-color: var(--dark);
   color: #ffffff;
@@ -206,9 +206,9 @@ body {
   color: var(--text-light);
 }
 
-/* ==========================================================================
+/* 
    PANTALLA DE LOGIN
-   ========================================================================== */
+   */
 .login-page {
   background-color: var(--dark);
   display: flex;
@@ -310,9 +310,9 @@ body {
   font-weight: 700;
 }
 
-/* ==========================================================================
+/* 
    TARJETAS, KPIS Y NAVEGACIÓN POR PESTAÑAS
-   ========================================================================== */
+   */
 .card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-light);
@@ -429,9 +429,9 @@ body {
   color: #ffffff;
 }
 
-/* ==========================================================================
+/* 
    FORMULARIOS Y BOTONES
-   ========================================================================== */
+   */
 .form-label {
   display: block;
   font-size: 0.75rem;
@@ -543,9 +543,9 @@ body {
   text-decoration: underline;
 }
 
-/* ==========================================================================
+/* 
    TABLAS Y ETIQUETAS DE ESTATUS (BADGES)
-   ========================================================================== */
+    */
 .table-wrapper {
   width: 100%;
   overflow-x: auto;
@@ -648,9 +648,9 @@ body {
   font-weight: 600;
 }
 
-/* ==========================================================================
+/* 
    ALERTAS, TOAST Y AUDITORÍA IDOR
-   ========================================================================== */
+   */
 .alert {
   padding: 0.8rem 1rem;
   border-radius: 8px;
@@ -689,9 +689,9 @@ body {
   overflow-x: auto;
 }
 
-/* ==========================================================================
-   RESPONSIVE DESIGN
-   ========================================================================== */
+/* 
+   Diseño responsivo
+    */
 @media (max-width: 960px) {
   .grid-4,
   .grid-5,
@@ -717,9 +717,9 @@ body {
   }
 }
 
-/* ==========================================================================
+/* 
    IMPRESIÓN / EXPORTACIÓN A PDF DEL CORTE DE CAJA
-   ========================================================================== */
+    */
 @media print {
   .no-print {
     display: none !important;
