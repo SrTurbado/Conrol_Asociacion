@@ -6,11 +6,6 @@
   }
 })();
 
-function autocompletar(correo, password) {
-  document.getElementById('correo').value = correo;
-  document.getElementById('password').value = password;
-}
-
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const alertBox = document.getElementById('alertBox');

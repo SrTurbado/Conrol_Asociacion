@@ -28,29 +28,23 @@ async function listarUsuarios(req, res) {
 }
 
 async function crearUsuario(req, res) {
-  const { numero_socio, nombre_completo, correo, password, rol, cuota_mensual_base } = req.body;
+  const { numero_socio, nombre_completo, correo, password, cuota_mensual_base } = req.body;
 
-  if (!nombre_completo || !correo || !password) {
-    return res.status(400).json({ error: 'Nombre completo, correo y contraseña son obligatorios.' });
-  }
-
-  const rolAsignado = rol === 'ADMIN' ? 'ADMIN' : 'MIEMBRO';
-  if (rolAsignado === 'MIEMBRO' && !numero_socio) {
-    return res.status(400).json({ error: 'El número de socio es obligatorio para miembros.' });
+  if (!numero_socio || !nombre_completo || !correo || !password) {
+    return res.status(400).json({ error: 'Número de socio, nombre completo, correo y contraseña son obligatorios.' });
   }
 
   try {
     const password_hash = await bcrypt.hash(password, 10);
     const result = await pool.query(
       `INSERT INTO usuarios (numero_socio, nombre_completo, correo, password_hash, rol, cuota_mensual_base, activo)
-       VALUES ($1, $2, $3, $4, $5, $6, TRUE)
+       VALUES ($1, $2, $3, $4, 'MIEMBRO', $5, TRUE)
        RETURNING id_usuario, numero_socio, nombre_completo, correo, rol, cuota_mensual_base, activo, fecha_registro`,
       [
-        rolAsignado === 'ADMIN' ? (numero_socio || null) : numero_socio.trim(),
+        numero_socio.trim(),
         nombre_completo.trim(),
         correo.trim().toLowerCase(),
         password_hash,
-        rolAsignado,
         Number(cuota_mensual_base) || 0,
       ]
     );
@@ -60,7 +54,7 @@ async function crearUsuario(req, res) {
       return res.status(409).json({ error: 'El correo o número de socio ya está registrado.' });
     }
     console.error('Error al crear usuario:', error);
-    res.status(500).json({ error: 'Error al registrar el usuario.' });
+    res.status(500).json({ error: 'Error al registrar el socio.' });
   }
 }
 

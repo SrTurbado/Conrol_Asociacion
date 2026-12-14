@@ -100,20 +100,6 @@
         </table>
       </div>
     </section>
-
-    <!-- Demostración Anti-IDOR -->
-    <section class="security-box">
-      <div class="flex-between">
-        <div>
-          <h3 class="text-sm font-bold">Auditoría de Seguridad (Aislamiento Anti-IDOR y RBAC)</h3>
-          <p class="text-xs text-muted">Verifica que el servidor bloquea cualquier consulta cruzada hacia otro socio o intento de escritura.</p>
-        </div>
-        <button id="btnProbarIdor" class="btn btn-dark btn-sm">
-          Simular consulta a otro miembro (IDOR)
-        </button>
-      </div>
-      <pre id="resultadoIdor" class="hidden code-console"></pre>
-    </section>
   </main>
 
   <script src="/js/api.js"></script>

@@ -120,7 +120,7 @@ document.getElementById('formUsuario').addEventListener('submit', async (e) => {
     await apiFetch('/usuarios', {
       method: 'POST',
       body: JSON.stringify({
-        rol: document.getElementById('usrRol').value,
+        rol: 'MIEMBRO',
         numero_socio: document.getElementById('usrNumero').value,
         nombre_completo: document.getElementById('usrNombre').value,
         cuota_mensual_base: document.getElementById('usrCuota').value,
@@ -129,7 +129,8 @@ document.getElementById('formUsuario').addEventListener('submit', async (e) => {
       }),
     });
     e.target.reset();
-    mostrarToast('Usuario registrado correctamente.');
+    document.getElementById('usrCuota').value = '500';
+    mostrarToast('Socio registrado correctamente en el padrón.');
     await cargarTodo();
   } catch (err) {
     mostrarToast(err.message, 'error');

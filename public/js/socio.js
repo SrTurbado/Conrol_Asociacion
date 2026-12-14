@@ -114,17 +114,4 @@ document.getElementById('filtroEstatusSocio').addEventListener('change', (e) => 
   renderizarCargosSocio(filtrados);
 });
 
-document.getElementById('btnProbarIdor').addEventListener('click', async () => {
-  const otroId = usuarioActual.id_usuario === 2 ? 3 : 2;
-  const box = document.getElementById('resultadoIdor');
-  box.classList.remove('hidden');
-  box.textContent = `Solicitando GET /api/cargos/miembro/${otroId} desde la sesión del usuario #${usuarioActual.id_usuario}...`;
-
-  try {
-    await apiFetch(`/cargos/miembro/${otroId}`);
-  } catch (err) {
-    box.textContent = `HTTP ${err.status || 403} BLOQUEADO EXITOSAMENTE:\n${JSON.stringify({ error: err.message }, null, 2)}`;
-  }
-});
-
 cargarPortalSocio();
