@@ -118,9 +118,16 @@ async function cargarUsuarios() {
         <td class="text-center">
           ${
             u.id_usuario !== adminActual.id_usuario
-              ? `<button onclick="toggleActivoUsuario(${u.id_usuario}, ${!u.activo})" class="btn-link">
-                  ${u.activo ? 'Desactivar' : 'Reactivar'}
-                </button>`
+              ? `<div style="display:inline-flex; gap:0.65rem; justify-content:center;">
+                  ${
+                    u.rol === 'MIEMBRO'
+                      ? `<button type="button" onclick="abrirModalEditarSocio(${u.id_usuario})" class="btn-link">Editar</button>`
+                      : ''
+                  }
+                  <button type="button" onclick="toggleActivoUsuario(${u.id_usuario}, ${!u.activo})" class="btn-link">
+                    ${u.activo ? 'Desactivar' : 'Reactivar'}
+                  </button>
+                </div>`
               : '<span class="text-xs text-muted">Sesión actual</span>'
           }
         </td>
@@ -142,6 +149,53 @@ async function toggleActivoUsuario(id, nuevoEstado) {
     mostrarToast(err.message, 'error');
   }
 }
+
+function abrirModalEditarSocio(idUsuario) {
+  const socio = usuariosCache.find((u) => u.id_usuario === idUsuario);
+  if (!socio) return;
+
+  document.getElementById('editUsrId').value = socio.id_usuario;
+  document.getElementById('editUsrNumero').value = socio.numero_socio || '';
+  document.getElementById('editUsrNombre').value = socio.nombre_completo;
+  document.getElementById('editUsrCorreo').value = socio.correo;
+  document.getElementById('editUsrCuota').value = Number(socio.cuota_mensual_base);
+  document.getElementById('editUsrPassword').value = '';
+
+  document.getElementById('modalEditarSocio').classList.remove('hidden');
+}
+
+function cerrarModalEditarSocio() {
+  document.getElementById('modalEditarSocio').classList.add('hidden');
+}
+
+document.getElementById('formEditarSocio').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = document.getElementById('editUsrId').value;
+  const password = document.getElementById('editUsrPassword').value;
+
+  const payload = {
+    numero_socio: document.getElementById('editUsrNumero').value,
+    nombre_completo: document.getElementById('editUsrNombre').value,
+    correo: document.getElementById('editUsrCorreo').value,
+    cuota_mensual_base: document.getElementById('editUsrCuota').value,
+  };
+
+  if (password.trim().length > 0) {
+    payload.password = password;
+  }
+
+  try {
+    const res = await apiFetch(`/usuarios/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+    cerrarModalEditarSocio();
+    mostrarToast(res.mensaje || 'Datos del socio actualizados.');
+    await cargarTodo();
+  } catch (err) {
+    mostrarToast(err.message, 'error');
+  }
+});
 
 document.getElementById('formUsuario').addEventListener('submit', async (e) => {
   e.preventDefault();

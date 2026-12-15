@@ -560,6 +560,63 @@
               </table>
             </div>
           </div>
+
+          <!-- Modal para Editar Datos del Socio -->
+          <div id="modalEditarSocio" class="modal-backdrop hidden no-print">
+            <div class="modal-dialog">
+              <div class="modal-header">
+                <div>
+                  <h3 class="card-title">Editar Información del Socio</h3>
+                  <p class="card-subtitle">Modifica los datos generales o su cuota mensual base.</p>
+                </div>
+                <button type="button" onclick="cerrarModalEditarSocio()" class="modal-close-btn" aria-label="Cerrar">&times;</button>
+              </div>
+
+              <form id="formEditarSocio" class="modal-body space-y-4">
+                <input type="hidden" id="editUsrId" />
+
+                <div class="grid-2">
+                  <div>
+                    <label class="form-label">Núm. Socio</label>
+                    <input type="text" id="editUsrNumero" required class="form-control" />
+                  </div>
+                  <div>
+                    <label class="form-label">Cuota Mensual Base ($)</label>
+                    <input type="number" id="editUsrCuota" step="0.01" min="0" required class="form-control" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="form-label">Nombre Completo</label>
+                  <input type="text" id="editUsrNombre" required class="form-control" />
+                </div>
+
+                <div>
+                  <label class="form-label">Correo Electrónico</label>
+                  <input type="email" id="editUsrCorreo" required class="form-control" />
+                </div>
+
+                <div>
+                  <label class="form-label">Nueva Contraseña (Opcional)</label>
+                  <input
+                    type="password"
+                    id="editUsrPassword"
+                    placeholder="Dejar en blanco para conservar la actual"
+                    class="form-control"
+                  />
+                </div>
+
+                <div class="modal-footer">
+                  <button type="button" onclick="cerrarModalEditarSocio()" class="btn btn-dark">
+                    Cancelar
+                  </button>
+                  <button type="submit" class="btn btn-primary">
+                    Guardar Cambios
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
         </section>
       </main>
     </div>
