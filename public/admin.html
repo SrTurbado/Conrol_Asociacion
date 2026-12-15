@@ -7,469 +7,562 @@
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
-  <header class="topbar no-print">
-    <div class="topbar-inner">
-      <div>
-        <span class="topbar-tag">Administración General (RBAC: ADMIN)</span>
-        <h1 class="topbar-title">Sistema Financiero y Cuotas de Asociación</h1>
+  <div class="admin-layout">
+    <!-- ===================================================================== -->
+    <!-- MENÚ VERTICAL DESPLEGABLE IZQUIERDO                                   -->
+    <!-- ===================================================================== -->
+    <aside id="adminSidebar" class="sidebar no-print">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-badge">ISC</div>
+          <div>
+            <p class="sidebar-brand-title">Control Financiero</p>
+            <p class="sidebar-brand-sub">Panel Administrativo</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="btnToggleSidebar"
+          class="sidebar-toggle-btn"
+          title="Contraer / Desplegar menú"
+          aria-label="Contraer o desplegar menú"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </div>
-      <div class="flex-row">
-        <span id="adminNombre" class="topbar-sub"></span>
-        <button onclick="cerrarSesion()" class="btn btn-logout btn-sm">Cerrar Sesión</button>
-      </div>
-    </div>
-  </header>
 
-  <main class="container space-y-6">
-    <div id="toast" class="hidden no-print alert"></div>
+      <p class="sidebar-section-label">Módulos del Sistema</p>
 
-    <!-- KPIs Globales -->
-    <section class="grid-4 no-print">
-      <div class="kpi-card">
-        <p class="kpi-label">Total Histórico Recaudado</p>
-        <p id="kpiRecaudado" class="kpi-value text-success">$0.00</p>
-      </div>
-      <div class="kpi-card">
-        <p class="kpi-label">Total Egresos Operativos</p>
-        <p id="kpiGastado" class="kpi-value text-danger">$0.00</p>
-      </div>
-      <div class="kpi-card kpi-card--highlight">
-        <p class="kpi-label text-primary">Saldo Neto Disponible en Caja</p>
-        <p id="kpiSaldoNeto" class="kpi-value text-primary">$0.00</p>
-      </div>
-      <div class="kpi-card">
-        <p class="kpi-label">Cartera Pendiente por Cobrar</p>
-        <p id="kpiCartera" class="kpi-value text-warning">$0.00</p>
-      </div>
-    </section>
+      <nav class="sidebar-nav">
+        <button data-tab="panel-caja" class="tab-btn active" title="1. Caja y Parcialidades">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>
+          <span class="sidebar-text">1. Caja y Parcialidades</span>
+        </button>
 
-    <!-- Navegación por Pestañas -->
-    <nav class="tabs-nav no-print">
-      <button data-tab="panel-caja" class="tab-btn active">1. Caja y Parcialidades</button>
-      <button data-tab="panel-cargos" class="tab-btn">2. Cuotas y Cargos</button>
-      <button data-tab="panel-egresos" class="tab-btn">3. Egresos (Gastos)</button>
-      <button data-tab="panel-corte" class="tab-btn">4. Corte de Caja</button>
-      <button data-tab="panel-miembros" class="tab-btn">5. Catálogo de Miembros</button>
-    </nav>
+        <button data-tab="panel-cargos" class="tab-btn" title="2. Cuotas y Cargos">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span class="sidebar-text">2. Cuotas y Cargos</span>
+        </button>
+
+        <button data-tab="panel-egresos" class="tab-btn" title="3. Egresos (Gastos)">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline>
+            <polyline points="17 18 23 18 23 12"></polyline>
+          </svg>
+          <span class="sidebar-text">3. Egresos (Gastos)</span>
+        </button>
+
+        <button data-tab="panel-corte" class="tab-btn" title="4. Corte de Caja">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span class="sidebar-text">4. Corte de Caja</span>
+        </button>
+
+        <button data-tab="panel-miembros" class="tab-btn" title="5. Catálogo de Miembros">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="sidebar-text">5. Catálogo de Miembros</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="sidebar-footer-text">Gestión Contable v1.0</span>
+      </div>
+    </aside>
 
     <!-- ===================================================================== -->
-    <!-- PESTAÑA 1: RECEPCIÓN DE PAGOS Y PARCIALIDADES                         -->
+    <!-- CONTENIDO PRINCIPAL                                                   -->
     <!-- ===================================================================== -->
-    <section id="panel-caja" class="tab-panel space-y-6">
-      <div class="card card-pad">
-        <h2 class="card-title">Registrar Pago Completo o Parcialidades</h2>
-        <p class="card-subtitle mb-4">Selecciona un miembro para visualizar sus cargos pendientes o parciales y capturar el monto a abonar.</p>
-
-        <form id="formPago" class="space-y-4">
-          <div class="grid-3">
-            <div>
-              <label class="form-label">Miembro (Socio)</label>
-              <select id="pagoSelectSocio" required class="form-control">
-                <option value="">-- Selecciona un socio --</option>
-              </select>
-            </div>
-            <div>
-              <label class="form-label">Método de Pago</label>
-              <select id="pagoMetodo" required class="form-control">
-                <option value="EFECTIVO">EFECTIVO</option>
-                <option value="TRANSFERENCIA">TRANSFERENCIA</option>
-                <option value="TARJETA">TARJETA</option>
-              </select>
-            </div>
-            <div>
-              <label class="form-label">Referencia / Folio</label>
-              <input type="text" id="pagoReferencia" placeholder="Ej. SPEI-84920 o REC-010" class="form-control" />
-            </div>
-          </div>
-
-          <div id="contenedorCargosAbonar" class="table-box">
-            <p class="empty-state">Selecciona un miembro para cargar sus cargos con saldo pendiente.</p>
-          </div>
-
-          <div class="flex-between">
-            <div class="font-bold">
-              Total a Recibir en esta Exhibición: <span id="totalRecibirLive" class="text-success text-xl">$0.00</span>
-            </div>
-            <button type="submit" class="btn btn-success">
-              Registrar Ingreso y Actualizar Saldos
+    <div class="admin-main-wrapper">
+      <header class="topbar no-print">
+        <div class="topbar-inner">
+          <div class="flex-row">
+            <button
+              type="button"
+              id="btnMobileSidebar"
+              class="sidebar-toggle-btn mobile-menu-btn"
+              aria-label="Abrir menú"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
             </button>
+            <div>
+              <span class="topbar-tag">Administración General (RBAC: ADMIN)</span>
+              <h1 class="topbar-title">Sistema Financiero y Cuotas de Asociación</h1>
+            </div>
           </div>
-        </form>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Historial General de Recibos de Ingreso</h3>
+          <div class="flex-row">
+            <span id="adminNombre" class="topbar-sub"></span>
+            <button onclick="cerrarSesion()" class="btn btn-logout btn-sm">Cerrar Sesión</button>
+          </div>
         </div>
-        <div class="table-wrapper">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Folio</th>
-                <th>Fecha y Hora</th>
-                <th>Miembro</th>
-                <th>Método / Ref</th>
-                <th>Desglose de Abonos</th>
-                <th class="text-right">Monto Recibido</th>
-              </tr>
-            </thead>
-            <tbody id="tablaPagosAdmin"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+      </header>
 
-    <!-- ===================================================================== -->
-    <!-- PESTAÑA 2: CUOTAS MENSUALES Y CARGOS EXTRAORDINARIOS                  -->
-    <!-- ===================================================================== -->
-    <section id="panel-cargos" class="tab-panel hidden space-y-6">
-      <div class="grid-2">
-        <div class="card card-pad">
-          <h2 class="card-title">Generar Cuota Mensual Ordinaria</h2>
-          <p class="card-subtitle mb-4">Asigna automáticamente la cuota mensual base configurada a cada socio activo.</p>
-          <form id="formCuotaMensual" class="space-y-4">
-            <div class="grid-2">
+      <main class="container space-y-6">
+        <div id="toast" class="hidden no-print alert"></div>
+
+        <!-- KPIs Globales -->
+        <section class="grid-4 no-print">
+          <div class="kpi-card">
+            <p class="kpi-label">Total Histórico Recaudado</p>
+            <p id="kpiRecaudado" class="kpi-value text-success">$0.00</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Total Egresos Operativos</p>
+            <p id="kpiGastado" class="kpi-value text-danger">$0.00</p>
+          </div>
+          <div class="kpi-card kpi-card--highlight">
+            <p class="kpi-label text-primary">Saldo Neto Disponible en Caja</p>
+            <p id="kpiSaldoNeto" class="kpi-value text-primary">$0.00</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Cartera Pendiente por Cobrar</p>
+            <p id="kpiCartera" class="kpi-value text-warning">$0.00</p>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 1: RECEPCIÓN DE PAGOS Y PARCIALIDADES                         -->
+        <!-- ===================================================================== -->
+        <section id="panel-caja" class="tab-panel space-y-6">
+          <div class="card card-pad">
+            <h2 class="card-title">Registrar Pago Completo o Parcialidades</h2>
+            <p class="card-subtitle mb-4">Selecciona un miembro para visualizar sus cargos pendientes o parciales y capturar el monto a abonar.</p>
+
+            <form id="formPago" class="space-y-4">
+              <div class="grid-3">
+                <div>
+                  <label class="form-label">Miembro (Socio)</label>
+                  <select id="pagoSelectSocio" required class="form-control">
+                    <option value="">-- Selecciona un socio --</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">Método de Pago</label>
+                  <select id="pagoMetodo" required class="form-control">
+                    <option value="EFECTIVO">EFECTIVO</option>
+                    <option value="TRANSFERENCIA">TRANSFERENCIA</option>
+                    <option value="TARJETA">TARJETA</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">Referencia / Folio</label>
+                  <input type="text" id="pagoReferencia" placeholder="Ej. SPEI-84920 o REC-010" class="form-control" />
+                </div>
+              </div>
+
+              <div id="contenedorCargosAbonar" class="table-box">
+                <p class="empty-state">Selecciona un miembro para cargar sus cargos con saldo pendiente.</p>
+              </div>
+
+              <div class="flex-between">
+                <div class="font-bold">
+                  Total a Recibir en esta Exhibición: <span id="totalRecibirLive" class="text-success text-xl">$0.00</span>
+                </div>
+                <button type="submit" class="btn btn-success">
+                  Registrar Ingreso y Actualizar Saldos
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Historial General de Recibos de Ingreso</h3>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Folio</th>
+                    <th>Fecha y Hora</th>
+                    <th>Miembro</th>
+                    <th>Método / Ref</th>
+                    <th>Desglose de Abonos</th>
+                    <th class="text-right">Monto Recibido</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaPagosAdmin"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 2: CUOTAS MENSUALES Y CARGOS EXTRAORDINARIOS                  -->
+        <!-- ===================================================================== -->
+        <section id="panel-cargos" class="tab-panel hidden space-y-6">
+          <div class="grid-2">
+            <div class="card card-pad">
+              <h2 class="card-title">Generar Cuota Mensual Ordinaria</h2>
+              <p class="card-subtitle mb-4">Asigna automáticamente la cuota mensual base configurada a cada socio activo.</p>
+              <form id="formCuotaMensual" class="space-y-4">
+                <div class="grid-2">
+                  <div>
+                    <label class="form-label">Mes</label>
+                    <select id="cuotaMes" required class="form-control">
+                      <option value="1">1 - Enero</option>
+                      <option value="2">2 - Febrero</option>
+                      <option value="3">3 - Marzo</option>
+                      <option value="4">4 - Abril</option>
+                      <option value="5">5 - Mayo</option>
+                      <option value="6">6 - Junio</option>
+                      <option value="7">7 - Julio</option>
+                      <option value="8">8 - Agosto</option>
+                      <option value="9">9 - Septiembre</option>
+                      <option value="10">10 - Octubre</option>
+                      <option value="11">11 - Noviembre</option>
+                      <option value="12" selected>12 - Diciembre</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-label">Año</label>
+                    <input type="number" id="cuotaAnio" value="2026" min="2024" max="2035" required class="form-control" />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label class="form-label">Alcance</label>
+                    <select id="cuotaSocio" class="form-control">
+                      <option value="">Todos los socios activos</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-label">Fecha Vencimiento</label>
+                    <input type="date" id="cuotaVencimiento" class="form-control" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                  Generar Cuotas Mensuales
+                </button>
+              </form>
+            </div>
+
+            <div class="card card-pad">
+              <h2 class="card-title">Emitir Cargo Extraordinario</h2>
+              <p class="card-subtitle mb-4">Eventos, multas, certificaciones o reparaciones para un miembro o todo el padrón.</p>
+              <form id="formExtraordinario" class="space-y-4">
+                <div>
+                  <label class="form-label">Concepto del Cargo</label>
+                  <input type="text" id="extraConcepto" required placeholder="Ej. Cooperación Posada Anual 2026" class="form-control" />
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label class="form-label">Monto ($ MXN)</label>
+                    <input type="number" id="extraMonto" step="0.01" min="1" required placeholder="500.00" class="form-control" />
+                  </div>
+                  <div>
+                    <label class="form-label">Fecha Vencimiento</label>
+                    <input type="date" id="extraVencimiento" class="form-control" />
+                  </div>
+                </div>
+                <div>
+                  <label class="form-label">Destinatario</label>
+                  <select id="extraDestinatario" class="form-control">
+                    <option value="TODOS">Todo el padrón activo</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-dark btn-full">
+                  Emitir Cargo Extraordinario
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header flex-between">
+              <h3 class="card-title">Catálogo General de Cargos y Estatus de Cobranza</h3>
               <div>
-                <label class="form-label">Mes</label>
-                <select id="cuotaMes" required class="form-control">
-                  <option value="1">1 - Enero</option>
-                  <option value="2">2 - Febrero</option>
-                  <option value="3">3 - Marzo</option>
-                  <option value="4">4 - Abril</option>
-                  <option value="5">5 - Mayo</option>
-                  <option value="6">6 - Junio</option>
-                  <option value="7">7 - Julio</option>
-                  <option value="8">8 - Agosto</option>
-                  <option value="9">9 - Septiembre</option>
-                  <option value="10">10 - Octubre</option>
-                  <option value="11">11 - Noviembre</option>
-                  <option value="12" selected>12 - Diciembre</option>
+                <select id="filtroCargosEstatus" class="form-control">
+                  <option value="">Todos los estatus</option>
+                  <option value="PENDIENTE">PENDIENTE</option>
+                  <option value="PARCIAL">PARCIAL</option>
+                  <option value="LIQUIDADO">LIQUIDADO</option>
                 </select>
               </div>
-              <div>
-                <label class="form-label">Año</label>
-                <input type="number" id="cuotaAnio" value="2026" min="2024" max="2035" required class="form-control" />
-              </div>
             </div>
-            <div class="grid-2">
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Socio</th>
+                    <th>Tipo</th>
+                    <th>Concepto</th>
+                    <th class="text-right">Total</th>
+                    <th class="text-right">Abonado</th>
+                    <th class="text-right">Saldo</th>
+                    <th class="text-center">Estatus</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaCargosAdmin"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 3: CONTROL DE EGRESOS OPERATIVOS                              -->
+        <!-- ===================================================================== -->
+        <section id="panel-egresos" class="tab-panel hidden space-y-6">
+          <div class="card card-pad">
+            <h2 class="card-title">Registrar Egreso Operativo</h2>
+            <p class="card-subtitle mb-4">Todo gasto registrado se descuenta inmediatamente del saldo neto disponible en caja.</p>
+            <form id="formEgreso" class="grid-4" style="align-items: end;">
+              <div class="col-span-2">
+                <label class="form-label">Concepto del Gasto</label>
+                <input type="text" id="egresoConcepto" required placeholder="Ej. Compra de material de limpieza y papelería" class="form-control" />
+              </div>
               <div>
-                <label class="form-label">Alcance</label>
-                <select id="cuotaSocio" class="form-control">
-                  <option value="">Todos los socios activos</option>
+                <label class="form-label">Categoría</label>
+                <select id="egresoCategoria" required class="form-control">
+                  <option value="Servicios">Servicios</option>
+                  <option value="Mantenimiento">Mantenimiento</option>
+                  <option value="Papelería">Papelería</option>
+                  <option value="Eventos">Eventos</option>
+                  <option value="Equipamiento">Equipamiento</option>
+                  <option value="Otros">Otros</option>
                 </select>
               </div>
-              <div>
-                <label class="form-label">Fecha Vencimiento</label>
-                <input type="date" id="cuotaVencimiento" class="form-control" />
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full">
-              Generar Cuotas Mensuales
-            </button>
-          </form>
-        </div>
-
-        <div class="card card-pad">
-          <h2 class="card-title">Emitir Cargo Extraordinario</h2>
-          <p class="card-subtitle mb-4">Eventos, multas, certificaciones o reparaciones para un miembro o todo el padrón.</p>
-          <form id="formExtraordinario" class="space-y-4">
-            <div>
-              <label class="form-label">Concepto del Cargo</label>
-              <input type="text" id="extraConcepto" required placeholder="Ej. Cooperación Posada Anual 2026" class="form-control" />
-            </div>
-            <div class="grid-2">
               <div>
                 <label class="form-label">Monto ($ MXN)</label>
-                <input type="number" id="extraMonto" step="0.01" min="1" required placeholder="500.00" class="form-control" />
+                <input type="number" id="egresoMonto" step="0.01" min="0.01" required placeholder="250.00" class="form-control" />
+              </div>
+              <div class="col-span-2">
+                <label class="form-label">Folio / Comprobante de Respaldo</label>
+                <input type="text" id="egresoComprobante" placeholder="Ej. FACT-9021 o NOTA-015" class="form-control" />
+              </div>
+              <div class="col-span-2">
+                <button type="submit" class="btn btn-danger btn-full">
+                  Registrar Egreso y Descontar de Caja
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Historial de Egresos Registrados</h3>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Folio</th>
+                    <th>Fecha</th>
+                    <th>Categoría</th>
+                    <th>Concepto</th>
+                    <th>Comprobante</th>
+                    <th class="text-right">Monto</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaEgresos"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 4: CORTE DE CAJA POR RANGO DE FECHAS                          -->
+        <!-- ===================================================================== -->
+        <section id="panel-corte" class="tab-panel hidden space-y-6">
+          <div class="card card-pad no-print">
+            <div class="flex-end">
+              <form id="formCorteCaja" class="flex-row" style="align-items: flex-end;">
+                <div>
+                  <label class="form-label">Fecha Inicial (Fecha X)</label>
+                  <input type="date" id="corteInicio" value="2026-10-01" required class="form-control" />
+                </div>
+                <div>
+                  <label class="form-label">Fecha Final (Fecha Y)</label>
+                  <input type="date" id="corteFin" required class="form-control" />
+                </div>
+                <button type="submit" class="btn btn-primary">Generar Corte de Caja</button>
+              </form>
+
+              <div class="flex-row">
+                <button type="button" id="btnExportarCSV" class="btn btn-success">Exportar CSV (Excel)</button>
+                <button type="button" onclick="window.print()" class="btn btn-dark">Exportar / Imprimir PDF</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="reporteCorteContainer" class="card card-pad space-y-6">
+            <div class="card-header" style="padding: 0 0 1rem 0;">
+              <h2 class="card-title text-xl">Reporte Oficial de Corte de Caja</h2>
+              <p id="corteSubtitulo" class="card-subtitle">Seleccione un rango de fechas y presione "Generar Corte de Caja".</p>
+            </div>
+
+            <div class="grid-5">
+              <div class="corte-box">
+                <p class="text-xs font-semibold text-muted">a) Saldo Inicial Acumulado</p>
+                <p id="corteSaldoInicial" class="corte-box-value">$0.00</p>
+              </div>
+              <div class="corte-box corte-box--success">
+                <p class="text-xs font-semibold text-success">b) (+) Ingresos del Periodo</p>
+                <p id="corteIngresos" class="corte-box-value text-success">$0.00</p>
+              </div>
+              <div class="corte-box corte-box--danger">
+                <p class="text-xs font-semibold text-danger">c) (-) Egresos del Periodo</p>
+                <p id="corteEgresos" class="corte-box-value text-danger">$0.00</p>
+              </div>
+              <div class="corte-box">
+                <p class="text-xs font-semibold text-muted">d.1) Flujo Neto Periodo</p>
+                <p id="corteFlujoNeto" class="corte-box-value">$0.00</p>
+              </div>
+              <div class="corte-box corte-box--final">
+                <p class="text-xs font-bold text-primary">d.2) Saldo Final en Caja</p>
+                <p id="corteSaldoFinal" class="corte-box-value text-primary">$0.00</p>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="form-label mb-1">Desglose de Ingresos del Periodo</h3>
+              <div class="table-wrapper table-box">
+                <table class="data-table data-table--compact">
+                  <thead>
+                    <tr>
+                      <th>Recibo</th>
+                      <th>Fecha</th>
+                      <th>Miembro</th>
+                      <th>Conceptos Cubiertos</th>
+                      <th>Método</th>
+                      <th class="text-right">Importe</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaCorteIngresos"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="form-label mb-1">Desglose de Egresos del Periodo</h3>
+              <div class="table-wrapper table-box">
+                <table class="data-table data-table--compact">
+                  <thead>
+                    <tr>
+                      <th>Folio</th>
+                      <th>Fecha</th>
+                      <th>Categoría</th>
+                      <th>Concepto</th>
+                      <th>Comprobante</th>
+                      <th class="text-right">Importe</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaCorteEgresos"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex-between mb-1">
+                <h3 class="form-label" style="margin-bottom: 0;">Deudores y Cargos Pendientes Emitidos en el Periodo (Informativo)</h3>
+                <span class="text-xs font-bold text-warning">
+                  Total por Cobrar en el Periodo: <span id="corteTotalDeudores">$0.00</span>
+                </span>
+              </div>
+              <div class="table-wrapper table-box">
+                <table class="data-table data-table--compact">
+                  <thead>
+                    <tr>
+                      <th>Socio</th>
+                      <th>Concepto</th>
+                      <th>Emisión / Venc.</th>
+                      <th class="text-right">Total Cargo</th>
+                      <th class="text-right">Abonado</th>
+                      <th class="text-right">Saldo Pendiente</th>
+                      <th class="text-center">Estatus</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaCorteDeudores"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 5: CATÁLOGO DE MIEMBROS (SOCIOS)                              -->
+        <!-- ===================================================================== -->
+        <section id="panel-miembros" class="tab-panel hidden space-y-6">
+          <div class="card card-pad">
+            <h2 class="card-title">Alta de Nuevo Miembro (Socio)</h2>
+            <form id="formUsuario" class="grid-3 mt-4" style="align-items: end;">
+              <div>
+                <label class="form-label">Núm. Socio</label>
+                <input type="text" id="usrNumero" required placeholder="SOC-004" class="form-control" />
               </div>
               <div>
-                <label class="form-label">Fecha Vencimiento</label>
-                <input type="date" id="extraVencimiento" class="form-control" />
+                <label class="form-label">Nombre Completo</label>
+                <input type="text" id="usrNombre" required placeholder="Nombre y Apellidos" class="form-control" />
               </div>
+              <div>
+                <label class="form-label">Cuota Mensual ($)</label>
+                <input type="number" id="usrCuota" step="0.01" min="0" value="500" required class="form-control" />
+              </div>
+              <div>
+                <label class="form-label">Correo</label>
+                <input type="email" id="usrCorreo" required placeholder="socio@asociacion.org" class="form-control" />
+              </div>
+              <div>
+                <label class="form-label">Contraseña Inicial</label>
+                <input type="password" id="usrPassword" required placeholder="Mínimo 6 caracteres" class="form-control" />
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary btn-full">
+                  Registrar Socio en Padrón
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Padrón de Miembros y Estado de Adeudos</h3>
             </div>
-            <div>
-              <label class="form-label">Destinatario</label>
-              <select id="extraDestinatario" class="form-control">
-                <option value="TODOS">Todo el padrón activo</option>
-              </select>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Matrícula</th>
+                    <th>Nombre Completo</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th class="text-right">Cuota Base</th>
+                    <th class="text-right">Adeudo Pendiente</th>
+                    <th class="text-center">Estatus</th>
+                    <th class="text-center">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaUsuarios"></tbody>
+              </table>
             </div>
-            <button type="submit" class="btn btn-dark btn-full">
-              Emitir Cargo Extraordinario
-            </button>
-          </form>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header flex-between">
-          <h3 class="card-title">Catálogo General de Cargos y Estatus de Cobranza</h3>
-          <div>
-            <select id="filtroCargosEstatus" class="form-control">
-              <option value="">Todos los estatus</option>
-              <option value="PENDIENTE">PENDIENTE</option>
-              <option value="PARCIAL">PARCIAL</option>
-              <option value="LIQUIDADO">LIQUIDADO</option>
-            </select>
           </div>
-        </div>
-        <div class="table-wrapper">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Socio</th>
-                <th>Tipo</th>
-                <th>Concepto</th>
-                <th class="text-right">Total</th>
-                <th class="text-right">Abonado</th>
-                <th class="text-right">Saldo</th>
-                <th class="text-center">Estatus</th>
-              </tr>
-            </thead>
-            <tbody id="tablaCargosAdmin"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PESTAÑA 3: CONTROL DE EGRESOS OPERATIVOS                              -->
-    <!-- ===================================================================== -->
-    <section id="panel-egresos" class="tab-panel hidden space-y-6">
-      <div class="card card-pad">
-        <h2 class="card-title">Registrar Egreso Operativo</h2>
-        <p class="card-subtitle mb-4">Todo gasto registrado se descuenta inmediatamente del saldo neto disponible en caja.</p>
-        <form id="formEgreso" class="grid-4" style="align-items: end;">
-          <div class="col-span-2">
-            <label class="form-label">Concepto del Gasto</label>
-            <input type="text" id="egresoConcepto" required placeholder="Ej. Compra de material de limpieza y papelería" class="form-control" />
-          </div>
-          <div>
-            <label class="form-label">Categoría</label>
-            <select id="egresoCategoria" required class="form-control">
-              <option value="Servicios">Servicios</option>
-              <option value="Mantenimiento">Mantenimiento</option>
-              <option value="Papelería">Papelería</option>
-              <option value="Eventos">Eventos</option>
-              <option value="Equipamiento">Equipamiento</option>
-              <option value="Otros">Otros</option>
-            </select>
-          </div>
-          <div>
-            <label class="form-label">Monto ($ MXN)</label>
-            <input type="number" id="egresoMonto" step="0.01" min="0.01" required placeholder="250.00" class="form-control" />
-          </div>
-          <div class="col-span-2">
-            <label class="form-label">Folio / Comprobante de Respaldo</label>
-            <input type="text" id="egresoComprobante" placeholder="Ej. FACT-9021 o NOTA-015" class="form-control" />
-          </div>
-          <div class="col-span-2">
-            <button type="submit" class="btn btn-danger btn-full">
-              Registrar Egreso y Descontar de Caja
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Historial de Egresos Registrados</h3>
-        </div>
-        <div class="table-wrapper">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Folio</th>
-                <th>Fecha</th>
-                <th>Categoría</th>
-                <th>Concepto</th>
-                <th>Comprobante</th>
-                <th class="text-right">Monto</th>
-              </tr>
-            </thead>
-            <tbody id="tablaEgresos"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PESTAÑA 4: CORTE DE CAJA POR RANGO DE FECHAS                          -->
-    <!-- ===================================================================== -->
-    <section id="panel-corte" class="tab-panel hidden space-y-6">
-      <div class="card card-pad no-print">
-        <div class="flex-end">
-          <form id="formCorteCaja" class="flex-row" style="align-items: flex-end;">
-            <div>
-              <label class="form-label">Fecha Inicial (Fecha X)</label>
-              <input type="date" id="corteInicio" value="2026-10-01" required class="form-control" />
-            </div>
-            <div>
-              <label class="form-label">Fecha Final (Fecha Y)</label>
-              <input type="date" id="corteFin" required class="form-control" />
-            </div>
-            <button type="submit" class="btn btn-primary">Generar Corte de Caja</button>
-          </form>
-
-          <div class="flex-row">
-            <button type="button" id="btnExportarCSV" class="btn btn-success">Exportar CSV (Excel)</button>
-            <button type="button" onclick="window.print()" class="btn btn-dark">Exportar / Imprimir PDF</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="reporteCorteContainer" class="card card-pad space-y-6">
-        <div class="card-header" style="padding: 0 0 1rem 0;">
-          <h2 class="card-title text-xl">Reporte Oficial de Corte de Caja</h2>
-          <p id="corteSubtitulo" class="card-subtitle">Seleccione un rango de fechas y presione "Generar Corte de Caja".</p>
-        </div>
-
-        <div class="grid-5">
-          <div class="corte-box">
-            <p class="text-xs font-semibold text-muted">a) Saldo Inicial Acumulado</p>
-            <p id="corteSaldoInicial" class="corte-box-value">$0.00</p>
-          </div>
-          <div class="corte-box corte-box--success">
-            <p class="text-xs font-semibold text-success">b) (+) Ingresos del Periodo</p>
-            <p id="corteIngresos" class="corte-box-value text-success">$0.00</p>
-          </div>
-          <div class="corte-box corte-box--danger">
-            <p class="text-xs font-semibold text-danger">c) (-) Egresos del Periodo</p>
-            <p id="corteEgresos" class="corte-box-value text-danger">$0.00</p>
-          </div>
-          <div class="corte-box">
-            <p class="text-xs font-semibold text-muted">d.1) Flujo Neto Periodo</p>
-            <p id="corteFlujoNeto" class="corte-box-value">$0.00</p>
-          </div>
-          <div class="corte-box corte-box--final">
-            <p class="text-xs font-bold text-primary">d.2) Saldo Final en Caja</p>
-            <p id="corteSaldoFinal" class="corte-box-value text-primary">$0.00</p>
-          </div>
-        </div>
-
-        <div>
-          <h3 class="form-label mb-1">Desglose de Ingresos del Periodo</h3>
-          <div class="table-wrapper table-box">
-            <table class="data-table data-table--compact">
-              <thead>
-                <tr>
-                  <th>Recibo</th>
-                  <th>Fecha</th>
-                  <th>Miembro</th>
-                  <th>Conceptos Cubiertos</th>
-                  <th>Método</th>
-                  <th class="text-right">Importe</th>
-                </tr>
-              </thead>
-              <tbody id="tablaCorteIngresos"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div>
-          <h3 class="form-label mb-1">Desglose de Egresos del Periodo</h3>
-          <div class="table-wrapper table-box">
-            <table class="data-table data-table--compact">
-              <thead>
-                <tr>
-                  <th>Folio</th>
-                  <th>Fecha</th>
-                  <th>Categoría</th>
-                  <th>Concepto</th>
-                  <th>Comprobante</th>
-                  <th class="text-right">Importe</th>
-                </tr>
-              </thead>
-              <tbody id="tablaCorteEgresos"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div>
-          <div class="flex-between mb-1">
-            <h3 class="form-label" style="margin-bottom: 0;">Deudores y Cargos Pendientes Emitidos en el Periodo (Informativo)</h3>
-            <span class="text-xs font-bold text-warning">
-              Total por Cobrar en el Periodo: <span id="corteTotalDeudores">$0.00</span>
-            </span>
-          </div>
-          <div class="table-wrapper table-box">
-            <table class="data-table data-table--compact">
-              <thead>
-                <tr>
-                  <th>Socio</th>
-                  <th>Concepto</th>
-                  <th>Emisión / Venc.</th>
-                  <th class="text-right">Total Cargo</th>
-                  <th class="text-right">Abonado</th>
-                  <th class="text-right">Saldo Pendiente</th>
-                  <th class="text-center">Estatus</th>
-                </tr>
-              </thead>
-              <tbody id="tablaCorteDeudores"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PESTAÑA 5: CATÁLOGO DE MIEMBROS (SOCIOS)                              -->
-    <!-- ===================================================================== -->
-    <section id="panel-miembros" class="tab-panel hidden space-y-6">
-      <div class="card card-pad">
-        <h2 class="card-title">Alta de Nuevo Miembro (Socio)</h2>
-        <form id="formUsuario" class="grid-3 mt-4" style="align-items: end;">
-          <div>
-            <label class="form-label">Núm. Socio</label>
-            <input type="text" id="usrNumero" required placeholder="SOC-004" class="form-control" />
-          </div>
-          <div>
-            <label class="form-label">Nombre Completo</label>
-            <input type="text" id="usrNombre" required placeholder="Nombre y Apellidos" class="form-control" />
-          </div>
-          <div>
-            <label class="form-label">Cuota Mensual ($)</label>
-            <input type="number" id="usrCuota" step="0.01" min="0" value="500" required class="form-control" />
-          </div>
-          <div>
-            <label class="form-label">Correo</label>
-            <input type="email" id="usrCorreo" required placeholder="socio@asociacion.org" class="form-control" />
-          </div>
-          <div>
-            <label class="form-label">Contraseña Inicial</label>
-            <input type="password" id="usrPassword" required placeholder="Mínimo 6 caracteres" class="form-control" />
-          </div>
-          <div>
-            <button type="submit" class="btn btn-primary btn-full">
-              Registrar Socio en Padrón
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Padrón de Miembros y Estado de Adeudos</h3>
-        </div>
-        <div class="table-wrapper">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Matrícula</th>
-                <th>Nombre Completo</th>
-                <th>Correo</th>
-                <th>Rol</th>
-                <th class="text-right">Cuota Base</th>
-                <th class="text-right">Adeudo Pendiente</th>
-                <th class="text-center">Estatus</th>
-                <th class="text-center">Acción</th>
-              </tr>
-            </thead>
-            <tbody id="tablaUsuarios"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
+        </section>
+      </main>
+    </div>
+  </div>
 
   <script src="/js/api.js"></script>
   <script src="/js/admin.js"></script>

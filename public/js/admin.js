@@ -14,7 +14,32 @@ function mostrarToast(mensaje, tipo = 'ok') {
   setTimeout(() => toast.classList.add('hidden'), 5000);
 }
 
-// Control de pestañas
+// Control de menú lateral desplegable y cambio de secciones
+const sidebar = document.getElementById('adminSidebar');
+const btnToggleSidebar = document.getElementById('btnToggleSidebar');
+const btnMobileSidebar = document.getElementById('btnMobileSidebar');
+
+if (sidebar && localStorage.getItem('sidebar_collapsed') === 'true') {
+  sidebar.classList.add('collapsed');
+}
+
+if (btnToggleSidebar && sidebar) {
+  btnToggleSidebar.addEventListener('click', () => {
+    if (window.innerWidth <= 900) {
+      sidebar.classList.toggle('mobile-open');
+    } else {
+      sidebar.classList.toggle('collapsed');
+      localStorage.setItem('sidebar_collapsed', sidebar.classList.contains('collapsed'));
+    }
+  });
+}
+
+if (btnMobileSidebar && sidebar) {
+  btnMobileSidebar.addEventListener('click', () => {
+    sidebar.classList.toggle('mobile-open');
+  });
+}
+
 document.querySelectorAll('.tab-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
@@ -24,6 +49,10 @@ document.querySelectorAll('.tab-btn').forEach((btn) => {
     document.querySelectorAll('.tab-panel').forEach((panel) => {
       panel.classList.toggle('hidden', panel.id !== target);
     });
+
+    if (sidebar && window.innerWidth <= 900) {
+      sidebar.classList.remove('mobile-open');
+    }
   });
 });
 
