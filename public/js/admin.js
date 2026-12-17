@@ -220,9 +220,9 @@ document.getElementById('formUsuario').addEventListener('submit', async (e) => {
   }
 });
 
-// ============================================================================
+
 // CARGOS Y CUOTAS
-// ============================================================================
+
 async function cargarCargos() {
   cargosCache = await apiFetch('/cargos');
   renderizarCargosAdmin(cargosCache);
@@ -297,9 +297,8 @@ document.getElementById('formExtraordinario').addEventListener('submit', async (
   }
 });
 
-// ============================================================================
 // CAJA Y PARCIALIDADES
-// ============================================================================
+
 document.getElementById('pagoSelectSocio').addEventListener('change', async (e) => {
   const idUsuario = e.target.value;
   const contenedor = document.getElementById('contenedorCargosAbonar');
@@ -429,9 +428,9 @@ async function cargarPagos() {
     .join('');
 }
 
-// ============================================================================
+
 // EGRESOS OPERATIVOS
-// ============================================================================
+
 async function cargarEgresos() {
   const egresos = await apiFetch('/egresos');
   document.getElementById('tablaEgresos').innerHTML = egresos
@@ -470,9 +469,9 @@ document.getElementById('formEgreso').addEventListener('submit', async (e) => {
   }
 });
 
-// ============================================================================
+
 // CORTE DE CAJA Y EXPORTACIÓN CSV / PDF
-// ============================================================================
+
 async function ejecutarCorteCaja() {
   const fecha_inicio = document.getElementById('corteInicio').value;
   const fecha_fin = document.getElementById('corteFin').value;
