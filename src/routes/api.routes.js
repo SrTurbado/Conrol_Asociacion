@@ -17,6 +17,7 @@ router.get('/auth/me', verificarToken, authCtrl.perfilActual);
 router.get('/usuarios', verificarToken, requerirRol('ADMIN'), usuariosCtrl.listarUsuarios);
 router.post('/usuarios', verificarToken, requerirRol('ADMIN'), usuariosCtrl.crearUsuario);
 router.put('/usuarios/:id', verificarToken, requerirRol('ADMIN'), usuariosCtrl.actualizarUsuario);
+router.delete('/usuarios/:id', verificarToken, requerirRol('ADMIN'), usuariosCtrl.eliminarUsuario);
 
 // Cargos (Consulta aislada por rol; emisión exclusiva ADMIN)
 router.get('/cargos', verificarToken, cargosCtrl.obtenerCargos);

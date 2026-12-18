@@ -118,7 +118,7 @@ async function cargarUsuarios() {
         <td class="text-center">
           ${
             u.id_usuario !== adminActual.id_usuario
-              ? `<div style="display:inline-flex; gap:0.65rem; justify-content:center;">
+              ? `<div style="display:inline-flex; gap:0.65rem; justify-content:center; flex-wrap:wrap;">
                   ${
                     u.rol === 'MIEMBRO'
                       ? `<button type="button" onclick="abrirModalEditarSocio(${u.id_usuario})" class="btn-link">Editar</button>`
@@ -127,6 +127,11 @@ async function cargarUsuarios() {
                   <button type="button" onclick="toggleActivoUsuario(${u.id_usuario}, ${!u.activo})" class="btn-link">
                     ${u.activo ? 'Desactivar' : 'Reactivar'}
                   </button>
+                  ${
+                    u.rol === 'MIEMBRO'
+                      ? `<button type="button" onclick="confirmarEliminarSocio(${u.id_usuario})" class="btn-link btn-link--danger">Eliminar</button>`
+                      : ''
+                  }
                 </div>`
               : '<span class="text-xs text-muted">Sesión actual</span>'
           }
@@ -136,7 +141,39 @@ async function cargarUsuarios() {
     )
     .join('');
 }
+async function confirmarEliminarSocio(idUsuario) {
+  const socio = usuariosCache.find((u) => u.id_usuario === idUsuario);
+  if (!socio) return;
 
+  const etiqueta = `${socio.numero_socio ? socio.numero_socio + ' - ' : ''}${socio.nombre_completo}`;
+  if (!confirm(`¿Seguro que deseas eliminar permanentemente al socio ${etiqueta}?\n\nEsta acción no se puede deshacer.`)) {
+    return;
+  }
+
+  try {
+    const res = await apiFetch(`/usuarios/${idUsuario}`, { method: 'DELETE' });
+    mostrarToast(res.mensaje || 'Socio eliminado permanentemente.');
+    await cargarTodo();
+  } catch (err) {
+    if (err.message && err.message.includes('registros contables asociados')) {
+      const confirmarCascada = confirm(
+        `${err.message}\n\nADVERTENCIA: Si continúas, se borrarán también sus cargos y recibos de pago, lo que alterará los totales y el Corte de Caja.\n\n¿Eliminar de todas formas?`
+      );
+      if (!confirmarCascada) return;
+
+      try {
+        const resForzado = await apiFetch(`/usuarios/${idUsuario}?forzar=true`, { method: 'DELETE' });
+        mostrarToast(resForzado.mensaje || 'Socio y su historial eliminados.');
+        await cargarTodo();
+      } catch (errForzado) {
+        mostrarToast(errForzado.message, 'error');
+      }
+      return;
+    }
+
+    mostrarToast(err.message, 'error');
+  }
+}
 async function toggleActivoUsuario(id, nuevoEstado) {
   try {
     await apiFetch(`/usuarios/${id}`, {

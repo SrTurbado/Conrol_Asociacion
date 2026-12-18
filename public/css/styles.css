@@ -1232,3 +1232,18 @@ body {
 [data-theme="dark"] .modal-close-btn:hover {
   color: #f8fafc;
 }
+.btn-link--danger {
+  color: #dc2626;
+}
+
+.btn-link--danger:hover {
+  color: #991b1b;
+}
+
+[data-theme="dark"] .btn-link--danger {
+  color: #fb7185;
+}
+
+[data-theme="dark"] .btn-link--danger:hover {
+  color: #fda4af;
+}
